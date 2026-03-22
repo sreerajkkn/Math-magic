@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Math Magic! 🧮</title>
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f0e17">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Math Magic">
+<meta name="application-name" content="Math Magic">
+<meta name="description" content="A fun math quiz game with Easy, Medium, Hard and Pro levels!">
+
+<!-- PWA Icons (inline SVG as data URI for portability) -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231a1830'/><text y='.9em' font-size='80' x='10'>🧮</text></svg>">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231a1830'/><text y='.9em' font-size='80' x='10'>🧮</text></svg>">
+
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0e17;
+    --panel-left: #1a1830;
+    --panel-right: #12111f;
+    --accent: #f7c59f;
+    --accent2: #a78bfa;
+    --green: #4ade80;
+    --red: #f87171;
+    --yellow: #fbbf24;
+    --cyan: #22d3ee;
+    --text: #fffffe;
+    --muted: #a9a9c8;
+    --card: #211f35;
+    --border: rgba(167,139,250,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  .app {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    min-height: 100vh;
+  }
+
+  .left-panel {
+    background: var(--panel-left);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 32px 24px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 10;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+
+  .brand-icon {
+    width: 48px; height: 48px;
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 20px rgba(167,139,250,0.4);
+  }
+
+  .brand-text h1 {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.4rem;
+    font-weight: 800;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .brand-text p {
+    font-size: 0.72rem;
+    color: var(--muted);
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--stat-glow, transparent);
+    opacity: 0.07;
+    pointer-events: none;
+  }
+
+  .stat-card:nth-child(1) { --stat-glow: linear-gradient(135deg, var(--yellow), transparent); }
+  .stat-card:nth-child(2) { --stat-glow: linear-gradient(135deg, var(--red), transparent); }
+
+
+  .stat-label {
+    font-size: 0.7rem;
+    color: var(--muted);
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .stat-value {
+    font-family: 'Baloo 2', cursive;
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .stat-card:nth-child(1) .stat-value { color: var(--yellow); }
+  .stat-card:nth-child(2) .stat-value { color: var(--red); }
+
+
+  .stat-icon { font-size: 1.3rem; margin-bottom: 4px; }
+  .hearts { display: flex; gap: 4px; font-size: 1.4rem; }
+
+  .section-title {
+    font-size: 0.7rem;
+    color: var(--muted);
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .level-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .level-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: transparent;
+    color: var(--muted);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+  }
+
+  .level-btn .lvl-icon { font-size: 1.1rem; width: 20px; flex-shrink: 0; }
+  .level-btn .lvl-text { display: flex; flex-direction: column; flex: 1; }
+  .level-desc { font-size: 0.65rem; color: var(--muted); font-weight: 400; margin-top: 1px; }
+
+  .level-badge {
+    margin-left: auto;
+    font-size: 0.65rem;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+
+  .level-btn:hover { background: var(--card); color: var(--text); border-color: rgba(167,139,250,0.4); }
+
+  .level-btn.active.easy   { background: rgba(74,222,128,0.1);  border-color: var(--green);  color: var(--green); }
+  .level-btn.active.medium { background: rgba(251,191,36,0.1);  border-color: var(--yellow); color: var(--yellow); }
+  .level-btn.active.hard   { background: rgba(248,113,113,0.1); border-color: var(--red);    color: var(--red); }
+  .level-btn.active.pro    { background: rgba(34,211,238,0.12); border-color: var(--cyan);   color: var(--cyan); }
+
+  .easy   .level-badge { background: rgba(74,222,128,0.2);  color: var(--green); }
+  .medium .level-badge { background: rgba(251,191,36,0.2);  color: var(--yellow); }
+  .hard   .level-badge { background: rgba(248,113,113,0.2); color: var(--red); }
+  .pro    .level-badge { background: rgba(34,211,238,0.2);  color: var(--cyan); }
+
+  .mode-toggle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .mode-btn {
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--muted);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+  }
+  .mode-btn span:first-child { font-size: 1.1rem; }
+  .mode-btn:hover { background: var(--card); color: var(--text); }
+  .mode-btn.active { background: rgba(167,139,250,0.15); border-color: var(--accent2); color: var(--accent2); }
+
+  .progress-section { margin-top: auto; }
+
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .progress-track {
+    background: rgba(255,255,255,0.05);
+    border-radius: 100px;
+    height: 6px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    border-radius: 100px;
+    transition: width 0.6s cubic-bezier(0.34,1.56,0.64,1);
+  }
+
+  /* ─── RIGHT PANEL ─── */
+  .right-panel {
+    background: var(--panel-right);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .right-panel::before {
+    content: '';
+    position: absolute;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(167,139,250,0.08) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .game-area {
+    width: 100%;
+    max-width: 520px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    padding: 40px 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    animation: slideUp 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px) scale(0.95); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Colour strip top of card — driven by op class on .game-area */
+  .q-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    border-radius: 28px 28px 0 0;
+  }
+
+  .op-add .q-card::before { background: linear-gradient(90deg, var(--green), #86efac); }
+  .op-sub .q-card::before { background: linear-gradient(90deg, var(--red), #fca5a5); }
+  .op-mul .q-card::before { background: linear-gradient(90deg, var(--yellow), #fde68a); }
+  .op-div .q-card::before { background: linear-gradient(90deg, var(--cyan), #a5f3fc); }
+  .op-mix .q-card::before { background: linear-gradient(90deg, var(--accent2), var(--cyan)); }
+
+  .q-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+  }
+
+  .q-tag {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: rgba(255,255,255,0.05);
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  .diff-pill {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+  .diff-pill.easy   { background: rgba(74,222,128,0.15);  color: var(--green); }
+  .diff-pill.medium { background: rgba(251,191,36,0.15);  color: var(--yellow); }
+  .diff-pill.hard   { background: rgba(248,113,113,0.15); color: var(--red); }
+  .diff-pill.pro    { background: rgba(34,211,238,0.15);  color: var(--cyan); }
+
+  .q-emoji {
+    font-size: 3.5rem;
+    display: block;
+    margin: 0 auto 16px;
+    animation: bobble 2s ease-in-out infinite;
+  }
+
+  @keyframes bobble {
+    0%,100% { transform: translateY(0) rotate(-3deg); }
+    50%      { transform: translateY(-10px) rotate(3deg); }
+  }
+
+  .equation {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(2.2rem, 7vw, 4rem);
+    font-weight: 800;
+    margin: 8px 0 32px;
+    line-height: 1.15;
+    letter-spacing: -1px;
+    color: var(--accent2);
+    word-break: break-word;
+  }
+
+  .op-add .equation { color: var(--green); }
+  .op-sub .equation { color: var(--red); }
+  .op-mul .equation { color: var(--yellow); }
+  .op-div .equation { color: var(--cyan); }
+  .op-mix .equation { color: var(--accent2); }
+
+  .input-wrap { position: relative; margin-bottom: 16px; }
+
+  .answer-input {
+    width: 100%;
+    padding: 16px 20px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.8rem;
+    text-align: center;
+    background: rgba(255,255,255,0.04);
+    border: 2px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    color: var(--text);
+    outline: none;
+    transition: all 0.2s;
+    -moz-appearance: textfield;
+  }
+  .answer-input::-webkit-inner-spin-button,
+  .answer-input::-webkit-outer-spin-button { -webkit-appearance: none; }
+  .answer-input::placeholder { color: rgba(255,255,255,0.2); }
+  .answer-input:focus {
+    border-color: var(--accent2);
+    background: rgba(167,139,250,0.06);
+    box-shadow: 0 0 0 4px rgba(167,139,250,0.1);
+  }
+  .answer-input.correct { border-color: var(--green);  background: rgba(74,222,128,0.08);  animation: pop 0.3s ease; }
+  .answer-input.wrong   { border-color: var(--red);    background: rgba(248,113,113,0.08); animation: shake 0.4s ease; }
+
+  @keyframes pop   { 0%,100%{transform:scale(1)}   50%{transform:scale(1.04)} }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
+
+  .submit-btn {
+    width: 100%;
+    padding: 15px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--bg);
+    background: linear-gradient(135deg, var(--accent2), #c084fc);
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: all 0.15s;
+    box-shadow: 0 4px 20px rgba(167,139,250,0.35);
+    position: relative;
+    overflow: hidden;
+  }
+  .submit-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(255,255,255,0.15) 0%, transparent 60%);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  .submit-btn:hover  { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(167,139,250,0.45); }
+  .submit-btn:active { transform: translateY(1px); }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .option-btn {
+    padding: 18px 12px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.7rem;
+    font-weight: 700;
+    background: rgba(255,255,255,0.04);
+    border: 2px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .option-btn:hover      { background: rgba(167,139,250,0.1); border-color: var(--accent2); color: var(--accent2); transform: translateY(-2px); }
+  .option-btn.correct-opt { background: rgba(74,222,128,0.12);  border-color: var(--green); color: var(--green); animation: pop 0.3s ease; }
+  .option-btn.wrong-opt   { background: rgba(248,113,113,0.1); border-color: var(--red);   color: var(--red);   animation: shake 0.35s ease; }
+
+  .feedback {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.1rem;
+    min-height: 32px;
+    text-align: center;
+    font-weight: 700;
+  }
+  .feedback.correct { color: var(--green); }
+  .feedback.wrong   { color: var(--red); }
+
+  .hidden { display: none !important; }
+
+  /* ─── OVERLAY ─── */
+  .overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 200;
+    display: flex; align-items: center; justify-content: center;
+    backdrop-filter: blur(8px);
+    animation: fadeIn 0.3s ease;
+  }
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+  .overlay-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    padding: 44px 48px;
+    text-align: center;
+    max-width: 380px; width: 90%;
+    animation: slideUp 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+  }
+
+  .overlay-emoji { font-size: 4rem; display: block; margin-bottom: 12px; }
+  .overlay-title { font-family: 'Baloo 2', cursive; font-size: 2.2rem; font-weight: 800; margin-bottom: 10px; }
+  .overlay-title.win  { color: var(--green); }
+  .overlay-title.lose { color: var(--red); }
+  .overlay-msg  { font-size: 0.95rem; color: var(--muted); margin-bottom: 20px; line-height: 1.6; }
+  .final-score  { font-family: 'Baloo 2', cursive; font-size: 2rem; color: var(--accent2); margin-bottom: 28px; }
+
+  .play-again-btn {
+    padding: 14px 36px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--bg);
+    background: linear-gradient(135deg, var(--green), #86efac);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.15s;
+    box-shadow: 0 4px 20px rgba(74,222,128,0.35);
+  }
+  .play-again-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(74,222,128,0.45); }
+
+  .confetti-container { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
+  .confetti-piece {
+    position: absolute;
+    opacity: 0;
+    animation: confetti-fall 1.6s ease-in forwards;
+  }
+  @keyframes confetti-fall {
+    0%   { transform: translateY(-20px) rotate(0deg);   opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 768px) {
+    .app { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+    .left-panel { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); padding: 20px 16px 16px; }
+    .brand { margin-bottom: 20px; }
+    .stats-grid { gap: 8px; margin-bottom: 16px; }
+    .stat-card { padding: 10px 14px; }
+    .stat-value { font-size: 1.6rem; }
+    .stat-card:nth-child(3) .stat-value { font-size: 1.1rem; }
+    .level-group { flex-direction: row; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .level-btn { padding: 8px 10px; font-size: 0.8rem; flex: 1; min-width: 65px; }
+    .level-desc { display: none; }
+    .mode-toggle { gap: 6px; margin-bottom: 12px; }
+    .mode-btn { padding: 8px 6px; font-size: 0.75rem; }
+    .progress-section { margin-top: 12px; }
+    .right-panel { padding: 28px 16px 32px; align-items: flex-start; }
+    .q-card { padding: 28px 20px; }
+    .equation { font-size: clamp(1.6rem, 8vw, 2.8rem); }
+    .overlay-card { padding: 32px 24px; }
+    .install-banner { bottom: 16px; white-space: normal; flex-wrap: wrap; }
+  }
+
+  /* Safe area insets for notch/island phones */
+  @supports (padding-top: env(safe-area-inset-top)) {
+    .left-panel { padding-top: max(32px, env(safe-area-inset-top)); }
+    .install-banner { bottom: max(24px, env(safe-area-inset-bottom)); }
+  }
+
+  /* ─── INSTALL BANNER ─── */
+  .install-banner {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 300;
+    background: linear-gradient(135deg, #1e1c35, #211f38);
+    border: 1px solid rgba(167,139,250,0.35);
+    border-radius: 20px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 12px 48px rgba(0,0,0,0.6), 0 0 0 1px rgba(167,139,250,0.1);
+    animation: slideUp 0.5s cubic-bezier(0.34,1.56,0.64,1);
+    max-width: 420px;
+    width: calc(100vw - 48px);
+  }
+  .ib-icon { font-size: 2rem; flex-shrink: 0; }
+  .ib-text { flex: 1; min-width: 0; }
+  .ib-text strong { display: block; font-size: 0.9rem; color: var(--text); font-weight: 700; }
+  .ib-text span   { font-size: 0.75rem; color: var(--muted); }
+  .ib-actions { display: flex; gap: 8px; flex-shrink: 0; align-items: center; }
+  .ib-install {
+    padding: 8px 16px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #0f0e17;
+    background: linear-gradient(135deg, var(--accent2), #c084fc);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+    box-shadow: 0 4px 16px rgba(167,139,250,0.35);
+  }
+  .ib-install:hover { transform: scale(1.05); box-shadow: 0 6px 22px rgba(167,139,250,0.5); }
+  .ib-dismiss {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 1.3rem;
+    cursor: pointer;
+    padding: 4px;
+    line-height: 1;
+    transition: color 0.15s;
+  }
+  .ib-dismiss:hover { color: var(--text); }
+</style>
+</head>
+<body>
+
+<!-- PWA Install Banner -->
+<div class="install-banner hidden" id="installBanner">
+  <span class="ib-icon">🧮</span>
+  <div class="ib-text">
+    <strong>Install Math Magic</strong>
+    <span>Play offline on any device!</span>
+  </div>
+  <div class="ib-actions">
+    <button class="ib-install" onclick="installApp()">Install ✨</button>
+    <button class="ib-dismiss" onclick="dismissInstall()" title="Dismiss">✕</button>
+  </div>
+</div>
+
+<div class="confetti-container" id="confetti"></div>
+
+<div class="overlay hidden" id="overlay">
+  <div class="overlay-card">
+    <span class="overlay-emoji" id="overlayEmoji">🎉</span>
+    <div class="overlay-title" id="overlayTitle">Well Done!</div>
+    <div class="overlay-msg" id="overlayMsg">You did great!</div>
+    <div class="final-score" id="finalScore">Score: 0</div>
+    <button class="play-again-btn" onclick="resetGame()">Play Again 🎮</button>
+  </div>
+</div>
+
+<div class="app">
+
+  <aside class="left-panel">
+    <div class="brand">
+      <div class="brand-icon">🧮</div>
+      <div class="brand-text">
+        <h1>Math Magic</h1>
+        <p>by @RAJ</p>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">⭐</div>
+        <div class="stat-label">Score</div>
+        <div class="stat-value" id="score">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">❤️</div>
+        <div class="stat-label">Lives</div>
+        <div class="hearts" id="lives">❤️❤️❤️</div>
+      </div>
+
+    </div>
+
+    <div class="section-title">Difficulty</div>
+    <div class="level-group">
+      <button class="level-btn active easy" onclick="setLevel('easy', this)">
+        <span class="lvl-icon">🌱</span>
+        <span class="lvl-text">Easy<span class="level-desc">1 op · small nums (1–12)</span></span>
+        <span class="level-badge">+1 pt</span>
+      </button>
+      <button class="level-btn medium" onclick="setLevel('medium', this)">
+        <span class="lvl-icon">🔥</span>
+        <span class="lvl-text">Medium<span class="level-desc">2 ops · small nums (1–15)</span></span>
+        <span class="level-badge">+2 pt</span>
+      </button>
+      <button class="level-btn hard" onclick="setLevel('hard', this)">
+        <span class="lvl-icon">🚀</span>
+        <span class="lvl-text">Hard<span class="level-desc">1–2 ops · big nums (15–99)</span></span>
+        <span class="level-badge">+3 pt</span>
+      </button>
+      <button class="level-btn pro" onclick="setLevel('pro', this)">
+        <span class="lvl-icon">💎</span>
+        <span class="lvl-text">Pro<span class="level-desc">3 ops · big nums (20–99)</span></span>
+        <span class="level-badge">+5 pt</span>
+      </button>
+    </div>
+
+    <div class="section-title">Answer Mode</div>
+    <div class="mode-toggle">
+      <button class="mode-btn active" onclick="setMode('type', this)">
+        <span>✏️</span> Type Answer
+      </button>
+      <button class="mode-btn" onclick="setMode('choice', this)">
+        <span>🔘</span> Multi Choice
+      </button>
+    </div>
+
+    <div class="progress-section">
+      <div class="progress-info">
+        <span>Progress</span>
+        <span id="progressText">0 / 10</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressBar" style="width:0%"></div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="right-panel">
+    <div class="game-area" id="gameWrapper">
+      <div class="q-card" id="questionCard">
+        <div class="q-header">
+          <div class="q-tag">Question <span id="qNum">1</span></div>
+          <span class="diff-pill easy" id="diffPill">Easy</span>
+        </div>
+
+        <span class="q-emoji" id="cardEmoji">🦊</span>
+        <div class="equation" id="equation">Loading...</div>
+
+        <div id="typeMode">
+          <div class="input-wrap">
+            <input type="number" class="answer-input" id="answerInput" placeholder="Your answer…" autocomplete="off" />
+          </div>
+          <button class="submit-btn" onclick="checkAnswer()">Check Answer →</button>
+        </div>
+
+        <div id="choiceMode" class="hidden">
+          <div class="options-grid" id="optionsGrid"></div>
+        </div>
+
+        <div class="feedback" id="feedback"></div>
+      </div>
+    </div>
+  </main>
+
+</div>
+
+<script>
+  const TOTAL = 10;
+  const rand = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+
+  // ─── GENERATORS per difficulty ─────────────────────────────────────────────
+
+  const generators = {
+
+    // EASY: single operation, small numbers 1–12
+    easy() {
+      const op = pick(['+', '-', '×', '÷']);
+      let a, b, ans, expr, opClass;
+      if (op === '+') {
+        a = rand(1, 12); b = rand(1, 12); ans = a + b;
+        expr = `${a} + ${b} = ?`; opClass = 'op-add';
+      } else if (op === '-') {
+        a = rand(2, 12); b = rand(1, a); ans = a - b;
+        expr = `${a} - ${b} = ?`; opClass = 'op-sub';
+      } else if (op === '×') {
+        a = rand(2, 9); b = rand(2, 9); ans = a * b;
+        expr = `${a} × ${b} = ?`; opClass = 'op-mul';
+      } else {
+        b = rand(2, 9); ans = rand(1, 9); a = b * ans;
+        expr = `${a} ÷ ${b} = ?`; opClass = 'op-div';
+      }
+      return { expr, ans, opClass };
+    },
+
+    // MEDIUM: two-operation chain, small numbers 1–15
+    // e.g.  5 - 2 + 3 = ?  |  8 × 2 ÷ 4 = ?  |  7 ÷ 1 - 2 = ?
+    medium() {
+      const t = pick(['add-sub','sub-add','mul-add','mul-sub','add-mul','div-add','sub-mul']);
+      let a, b, c, ans, expr;
+
+      if (t === 'add-sub') {
+        a = rand(2,10); b = rand(1,8); c = rand(1, a+b);
+        ans = a+b-c; expr = `${a} + ${b} - ${c} = ?`;
+      } else if (t === 'sub-add') {
+        a = rand(5,15); b = rand(1,a-1); c = rand(1,10);
+        ans = a-b+c; expr = `${a} - ${b} + ${c} = ?`;
+      } else if (t === 'mul-add') {
+        a = rand(2,5); b = rand(2,5); c = rand(1,10);
+        ans = a*b+c; expr = `${a} × ${b} + ${c} = ?`;
+      } else if (t === 'mul-sub') {
+        a = rand(2,5); b = rand(2,5); c = rand(1,Math.max(1,a*b-1));
+        ans = a*b-c; expr = `${a} × ${b} - ${c} = ?`;
+      } else if (t === 'add-mul') {
+        a = rand(1,5); b = rand(1,5); c = rand(2,4);
+        ans = (a+b)*c; expr = `(${a} + ${b}) × ${c} = ?`;
+      } else if (t === 'div-add') {
+        b = rand(2,5); let q = rand(1,5); a = b*q; c = rand(1,8);
+        ans = q+c; expr = `${a} ÷ ${b} + ${c} = ?`;
+      } else { // sub-mul
+        a = rand(3,8); b = rand(1,a-1); c = rand(2,4);
+        ans = (a-b)*c; expr = `(${a} - ${b}) × ${c} = ?`;
+      }
+      return { expr, ans, opClass: 'op-mix' };
+    },
+
+    // HARD: 1–2 ops, large numbers 15–99
+    // e.g.  22 - 15 = ?  |  88 - 36 = ?  |  97 - 25 = ?
+    hard() {
+      const t = pick(['sub','add','sub-add','add-sub','mul-large']);
+      let a, b, c, ans, expr, opClass;
+
+      if (t === 'sub') {
+        a = rand(20,99); b = rand(10, a-5);
+        ans = a-b; expr = `${a} - ${b} = ?`; opClass = 'op-sub';
+      } else if (t === 'add') {
+        a = rand(15,70); b = rand(10,50);
+        ans = a+b; expr = `${a} + ${b} = ?`; opClass = 'op-add';
+      } else if (t === 'sub-add') {
+        a = rand(40,90); b = rand(15, a-10); c = rand(5,20);
+        ans = a-b+c; expr = `${a} - ${b} + ${c} = ?`; opClass = 'op-mix';
+      } else if (t === 'add-sub') {
+        a = rand(20,60); b = rand(10,30); c = rand(5,25);
+        ans = a+b-c; expr = `${a} + ${b} - ${c} = ?`; opClass = 'op-mix';
+      } else { // mul-large
+        a = rand(11,15); b = rand(6,9);
+        ans = a*b; expr = `${a} × ${b} = ?`; opClass = 'op-mul';
+      }
+      return { expr, ans, opClass };
+    },
+
+    // PRO: three-operation chain, large numbers 20–99
+    // e.g.  22 - 15 + 5 = ?  |  88 - 36 - 14 = ?  |  97 - 65 + 12 = ?
+    pro() {
+      const t = pick(['sub-add-c','sub-sub-c','add-sub-c','sub-add-sub','add-sub-add']);
+      let a, b, c, d, tmp, ans, expr;
+
+      if (t === 'sub-add-c') {
+        // a - b + c  (like 22 - 15 + 5)
+        a = rand(40,97); b = rand(15, a-5); c = rand(3,20);
+        ans = a-b+c; expr = `${a} - ${b} + ${c} = ?`;
+      } else if (t === 'sub-sub-c') {
+        // a - b - c  (like 88 - 36 - 14)
+        a = rand(50,99); b = rand(10,35); c = rand(3, Math.max(4, a-b-2));
+        ans = a-b-c; expr = `${a} - ${b} - ${c} = ?`;
+      } else if (t === 'add-sub-c') {
+        // a + b - c
+        a = rand(20,60); b = rand(10,30); c = rand(5,25);
+        ans = a+b-c; expr = `${a} + ${b} - ${c} = ?`;
+      } else if (t === 'sub-add-sub') {
+        // a - b + c - d
+        a = rand(60,99); b = rand(10,25); c = rand(5,20);
+        tmp = a-b+c; d = rand(2, Math.max(3, Math.min(tmp-1, 15)));
+        ans = tmp-d; expr = `${a} - ${b} + ${c} - ${d} = ?`;
+      } else {
+        // a + b - c + d
+        a = rand(20,50); b = rand(10,25); c = rand(15,35); d = rand(5,15);
+        ans = a+b-c+d; expr = `${a} + ${b} - ${c} + ${d} = ?`;
+      }
+      return { expr, ans, opClass: 'op-mix' };
+    }
+  };
+
+  const emojis = {
+    'op-add': ['🐶','🍎','⭐','🌻','🐝','🦊','🐠','🐸','🐻'],
+    'op-sub': ['🧩','🎈','🍕','🎯','🌈','🎪','🦄'],
+    'op-mul': ['🚀','💎','🦁','🔮','🌙','🎆','🏆'],
+    'op-div': ['🍰','✂️','🎋','🌿','🍂','🔑'],
+    'op-mix': ['🧠','⚡','🌀','🔥','💫','🎲','🧲','🛸','🎯']
+  };
+
+  const points = { easy: 1, medium: 2, hard: 3, pro: 5 };
+  const okMsgs = ['Amazing! 🎉','Brilliant! 🌟','You rock! 🤘','Superb! 🏆','Fantastic! ✨','Genius! 🧠','Perfect! 💯'];
+  const noMsgs = ['Not quite! Keep going 💪','Oops! Almost there 🙈','So close! 🎯','Try again next time! 😅'];
+
+  let score=0, lives=3, qNum=0, answer=0;
+  let level='easy', mode='type', busy=false;
+
+  function setQuestion() {
+    const q = generators[level]();
+    answer = q.ans;
+    busy = false;
+
+    // Apply op colour class to wrapper
+    const wrapper = document.getElementById('gameWrapper');
+    wrapper.className = 'game-area ' + q.opClass;
+
+    document.getElementById('cardEmoji').textContent = pick(emojis[q.opClass] || emojis['op-mix']);
+    document.getElementById('equation').textContent = q.expr;
+    document.getElementById('qNum').textContent = qNum + 1;
+
+    const pill = document.getElementById('diffPill');
+    pill.textContent = level.charAt(0).toUpperCase() + level.slice(1);
+    pill.className = 'diff-pill ' + level;
+
+    const pct = (qNum / TOTAL) * 100;
+    document.getElementById('progressBar').style.width = pct + '%';
+    document.getElementById('progressText').textContent = `${qNum} / ${TOTAL}`;
+
+    document.getElementById('feedback').textContent = '';
+    document.getElementById('feedback').className = 'feedback';
+    const inp = document.getElementById('answerInput');
+    inp.value = ''; inp.className = 'answer-input';
+
+    if (mode === 'choice') {
+      const opts = genOpts(q.ans);
+      const grid = document.getElementById('optionsGrid');
+      grid.innerHTML = '';
+      opts.forEach(o => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.textContent = o;
+        btn.onclick = () => checkChoice(o, btn);
+        grid.appendChild(btn);
+      });
+    }
+
+    const card = document.getElementById('questionCard');
+    card.style.animation = 'none';
+    void card.offsetWidth;
+    card.style.animation = 'slideUp 0.4s cubic-bezier(0.34,1.56,0.64,1)';
+
+    if (mode === 'type') setTimeout(() => document.getElementById('answerInput').focus(), 100);
+  }
+
+  function genOpts(correct) {
+    const s = new Set([correct]);
+    let tries = 0;
+    const spread = level === 'pro' ? 18 : level === 'hard' ? 12 : 6;
+    while (s.size < 4 && tries < 50) {
+      tries++;
+      const f = correct + rand(-spread, spread);
+      if (f >= 0 && f !== correct) s.add(f);
+    }
+    return [...s].sort(() => Math.random() - 0.5);
+  }
+
+  function checkChoice(val, btn) {
+    if (busy) return;
+    busy = true;
+    document.querySelectorAll('.option-btn').forEach(b => b.onclick = null);
+    if (val === answer) {
+      btn.classList.add('correct-opt'); handleCorrect();
+    } else {
+      btn.classList.add('wrong-opt');
+      document.querySelectorAll('.option-btn').forEach(b => {
+        if (parseInt(b.textContent) === answer) b.classList.add('correct-opt');
+      });
+      handleWrong();
+    }
+  }
+
+  function checkAnswer() {
+    if (busy) return;
+    const v = parseInt(document.getElementById('answerInput').value.trim());
+    if (isNaN(v)) { document.getElementById('answerInput').focus(); return; }
+    busy = true;
+    const inp = document.getElementById('answerInput');
+    if (v === answer) { inp.className = 'answer-input correct'; handleCorrect(); }
+    else              { inp.className = 'answer-input wrong';   handleWrong(); }
+  }
+
+  function handleCorrect() {
+    score += points[level];
+    document.getElementById('score').textContent = score;
+    showFeedback(pick(okMsgs), 'correct');
+    launchConfetti();
+    qNum++;
+    setTimeout(() => { qNum >= TOTAL ? showWin() : setQuestion(); }, 1100);
+  }
+
+  function handleWrong() {
+    lives--;
+    document.getElementById('lives').textContent = '❤️'.repeat(Math.max(0, lives));
+    showFeedback(`Answer: ${answer}! ${pick(noMsgs)}`, 'wrong');
+    qNum++;
+    setTimeout(() => {
+      if (lives <= 0)      showGameOver();
+      else if (qNum >= TOTAL) showWin();
+      else                 setQuestion();
+    }, 1400);
+  }
+
+  function showFeedback(msg, type) {
+    const el = document.getElementById('feedback');
+    el.textContent = msg; el.className = 'feedback ' + type;
+  }
+
+  function launchConfetti() {
+    const c = document.getElementById('confetti');
+    c.innerHTML = '';
+    const colors = ['#f7c59f','#a78bfa','#4ade80','#f87171','#fbbf24','#c084fc','#22d3ee'];
+    for (let i = 0; i < 40; i++) {
+      const p = document.createElement('div');
+      p.className = 'confetti-piece';
+      p.style.left = `${rand(5,95)}%`;
+      p.style.top  = `${rand(-10,10)}%`;
+      p.style.background = pick(colors);
+      p.style.width  = `${rand(6,14)}px`;
+      p.style.height = `${rand(6,14)}px`;
+      p.style.borderRadius = Math.random() > 0.5 ? '50%' : '3px';
+      p.style.animationDelay    = `${rand(0,500)}ms`;
+      p.style.animationDuration = `${rand(1000,2000)}ms`;
+      c.appendChild(p);
+    }
+    setTimeout(() => c.innerHTML = '', 2500);
+  }
+
+  function showWin() {
+    document.getElementById('overlay').classList.remove('hidden');
+    document.getElementById('overlayEmoji').textContent = '🏆';
+    document.getElementById('overlayTitle').textContent = 'You Win!';
+    document.getElementById('overlayTitle').className = 'overlay-title win';
+    const max = TOTAL * points[level];
+    const pct = Math.round((score / max) * 100);
+    document.getElementById('overlayMsg').textContent =
+      pct >= 80 ? '🌟 Outstanding! You\'re a math superstar!' :
+      pct >= 50 ? '👍 Great job! Keep practicing!' :
+                  '💪 Good effort! Try again to beat your score!';
+    document.getElementById('finalScore').textContent = `⭐ ${score} points`;
+    launchConfetti(); setTimeout(launchConfetti, 400);
+  }
+
+  function showGameOver() {
+    document.getElementById('overlay').classList.remove('hidden');
+    document.getElementById('overlayEmoji').textContent = '😢';
+    document.getElementById('overlayTitle').textContent = 'Game Over!';
+    document.getElementById('overlayTitle').className = 'overlay-title lose';
+    document.getElementById('overlayMsg').textContent = 'Don\'t give up! Practice makes perfect. Try again! 💪';
+    document.getElementById('finalScore').textContent = `⭐ ${score} points`;
+  }
+
+  function resetGame() {
+    score = 0; lives = 3; qNum = 0; busy = false;
+    document.getElementById('score').textContent = '0';
+    document.getElementById('lives').textContent = '❤️❤️❤️';
+    document.getElementById('overlay').classList.add('hidden');
+    setQuestion();
+  }
+
+  function setLevel(lv, btn) {
+    level = lv;
+    document.querySelectorAll('.level-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    resetGame();
+  }
+
+  function setMode(m, btn) {
+    mode = m;
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('typeMode').classList.toggle('hidden',   m !== 'type');
+    document.getElementById('choiceMode').classList.toggle('hidden', m !== 'choice');
+    setQuestion();
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && mode === 'type') checkAnswer();
+  });
+
+  // Handle ?level= URL param (used by PWA shortcuts)
+  (function () {
+    const params = new URLSearchParams(window.location.search);
+    const lvl = params.get('level');
+    if (lvl && generators[lvl]) {
+      const btn = document.querySelector(`.level-btn.${lvl}`);
+      if (btn) setLevel(lvl, btn);
+      else { level = lvl; }
+    }
+  })();
+
+  setQuestion();
+</script>
+
+<script>
+  // Register Service Worker for PWA offline support
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js')
+        .then(reg => console.log('SW registered:', reg.scope))
+        .catch(err => console.log('SW error:', err));
+    });
+  }
+
+  // PWA Install prompt
+  let deferredPrompt;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    showInstallBanner();
+  });
+
+  function showInstallBanner() {
+    const banner = document.getElementById('installBanner');
+    if (banner) banner.classList.remove('hidden');
+  }
+
+  function installApp() {
+    const banner = document.getElementById('installBanner');
+    if (banner) banner.classList.add('hidden');
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(choice => {
+        deferredPrompt = null;
+      });
+    }
+  }
+
+  function dismissInstall() {
+    const banner = document.getElementById('installBanner');
+    if (banner) banner.classList.add('hidden');
+  }
+</script>
+</body>
+</html>

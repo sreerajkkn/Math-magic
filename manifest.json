@@ -1,0 +1,34 @@
+{
+  "name": "Math Magic",
+  "short_name": "Math Magic",
+  "description": "A fun math quiz game with Easy, Medium, Hard and Pro levels!",
+  "start_url": "./Math-magic.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f0e17",
+  "theme_color": "#0f0e17",
+  "categories": ["education", "games"],
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='112' fill='%231a1830'/><text y='400' x='60' font-size='400'>🧮</text></svg>",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Easy Mode",
+      "short_name": "Easy",
+      "description": "Start a quick Easy game",
+      "url": "./Math-magic.html?level=easy"
+    },
+    {
+      "name": "Pro Mode",
+      "short_name": "Pro",
+      "description": "Jump into Pro difficulty",
+      "url": "./Math-magic.html?level=pro"
+    }
+  ]
+}
