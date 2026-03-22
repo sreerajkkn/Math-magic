@@ -2,23 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Math Magic! 🧮</title>
-
-<!-- PWA -->
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0f0e17">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Math Magic">
-<meta name="application-name" content="Math Magic">
-<meta name="description" content="A fun math quiz game with Easy, Medium, Hard and Pro levels!">
-
-<!-- PWA Icons (inline SVG as data URI for portability) -->
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231a1830'/><text y='.9em' font-size='80' x='10'>🧮</text></svg>">
-<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231a1830'/><text y='.9em' font-size='80' x='10'>🧮</text></svg>">
-
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -49,7 +34,7 @@
 
   .app {
     display: grid;
-    grid-template-columns: 340px 1fr;
+    grid-template-columns: 320px 1fr;
     min-height: 100vh;
   }
 
@@ -58,7 +43,7 @@
     border-right: 1px solid var(--border);
     display: flex;
     flex-direction: column;
-    padding: 32px 24px;
+    padding: 28px 20px;
     position: sticky;
     top: 0;
     height: 100vh;
@@ -69,23 +54,23 @@
   .brand {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 36px;
+    gap: 10px;
+    margin-bottom: 24px;
   }
 
   .brand-icon {
-    width: 48px; height: 48px;
+    width: 40px; height: 40px;
     background: linear-gradient(135deg, var(--accent2), var(--accent));
-    border-radius: 14px;
+    border-radius: 12px;
     display: flex; align-items: center; justify-content: center;
-    font-size: 1.5rem;
+    font-size: 1.2rem;
     flex-shrink: 0;
     box-shadow: 0 4px 20px rgba(167,139,250,0.4);
   }
 
   .brand-text h1 {
     font-family: 'Baloo 2', cursive;
-    font-size: 1.4rem;
+    font-size: 1.2rem;
     font-weight: 800;
     line-height: 1;
     background: linear-gradient(135deg, var(--accent2), var(--accent));
@@ -94,7 +79,7 @@
   }
 
   .brand-text p {
-    font-size: 0.72rem;
+    font-size: 0.65rem;
     color: var(--muted);
     font-weight: 500;
     letter-spacing: 1px;
@@ -104,15 +89,15 @@
   .stats-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 28px;
+    gap: 10px;
+    margin-bottom: 20px;
   }
 
   .stat-card {
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 14px 16px;
+    border-radius: 14px;
+    padding: 10px 14px;
     position: relative;
     overflow: hidden;
   }
@@ -129,19 +114,18 @@
   .stat-card:nth-child(1) { --stat-glow: linear-gradient(135deg, var(--yellow), transparent); }
   .stat-card:nth-child(2) { --stat-glow: linear-gradient(135deg, var(--red), transparent); }
 
-
   .stat-label {
-    font-size: 0.7rem;
+    font-size: 0.62rem;
     color: var(--muted);
     font-weight: 600;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
   }
 
   .stat-value {
     font-family: 'Baloo 2', cursive;
-    font-size: 2rem;
+    font-size: 1.7rem;
     font-weight: 800;
     line-height: 1;
   }
@@ -149,56 +133,56 @@
   .stat-card:nth-child(1) .stat-value { color: var(--yellow); }
   .stat-card:nth-child(2) .stat-value { color: var(--red); }
 
-
-  .stat-icon { font-size: 1.3rem; margin-bottom: 4px; }
-  .hearts { display: flex; gap: 4px; font-size: 1.4rem; }
+  .stat-icon { font-size: 1rem; margin-bottom: 2px; }
+  .hearts { display: flex; gap: 3px; font-size: 1.1rem; }
 
   .section-title {
-    font-size: 0.7rem;
+    font-size: 0.65rem;
     color: var(--muted);
     font-weight: 700;
     letter-spacing: 2px;
     text-transform: uppercase;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
 
   .level-group {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-bottom: 24px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 20px;
   }
 
   .level-btn {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 12px;
-    padding: 12px 16px;
+    justify-content: center;
+    gap: 2px;
+    padding: 8px 4px;
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 10px;
     background: transparent;
     color: var(--muted);
     font-family: 'Space Grotesk', sans-serif;
-    font-size: 0.9rem;
-    font-weight: 600;
+    font-size: 0.78rem;
+    font-weight: 700;
     cursor: pointer;
     transition: all 0.2s;
-    text-align: left;
+    text-align: center;
+    white-space: nowrap;
   }
 
-  .level-btn .lvl-icon { font-size: 1.1rem; width: 20px; flex-shrink: 0; }
-  .level-btn .lvl-text { display: flex; flex-direction: column; flex: 1; }
-  .level-desc { font-size: 0.65rem; color: var(--muted); font-weight: 400; margin-top: 1px; }
+  .level-btn .lvl-icon { display: none; }
+  .level-btn .lvl-text { display: flex; flex-direction: column; align-items: center; gap: 1px; }
+  .level-desc { display: none; }
 
   .level-badge {
-    margin-left: auto;
-    font-size: 0.65rem;
-    padding: 2px 8px;
+    font-size: 0.58rem;
+    padding: 1px 5px;
     border-radius: 20px;
     font-weight: 700;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    flex-shrink: 0;
+    letter-spacing: 0.3px;
+    margin-left: 0;
   }
 
   .level-btn:hover { background: var(--card); color: var(--text); border-color: rgba(167,139,250,0.4); }
@@ -217,23 +201,23 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8px;
-    margin-bottom: 24px;
+    margin-bottom: 20px;
   }
 
   .mode-btn {
-    padding: 10px;
+    padding: 9px;
     border: 1px solid var(--border);
     border-radius: 10px;
     background: transparent;
     color: var(--muted);
     font-family: 'Space Grotesk', sans-serif;
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.2s;
-    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
   }
-  .mode-btn span:first-child { font-size: 1.1rem; }
+  .mode-btn span:first-child { font-size: 1rem; }
   .mode-btn:hover { background: var(--card); color: var(--text); }
   .mode-btn.active { background: rgba(167,139,250,0.15); border-color: var(--accent2); color: var(--accent2); }
 
@@ -242,15 +226,15 @@
   .progress-info {
     display: flex;
     justify-content: space-between;
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     color: var(--muted);
-    margin-bottom: 8px;
+    margin-bottom: 7px;
   }
 
   .progress-track {
     background: rgba(255,255,255,0.05);
     border-radius: 100px;
-    height: 6px;
+    height: 5px;
     overflow: hidden;
   }
 
@@ -305,7 +289,6 @@
     to   { opacity: 1; transform: translateY(0) scale(1); }
   }
 
-  /* Colour strip top of card — driven by op class on .game-area */
   .q-card::before {
     content: '';
     position: absolute;
@@ -325,26 +308,26 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 28px;
+    margin-bottom: 20px;
   }
 
   .q-tag {
-    font-size: 0.7rem;
+    font-size: 0.65rem;
     font-weight: 700;
     letter-spacing: 2px;
     text-transform: uppercase;
     color: var(--muted);
     background: rgba(255,255,255,0.05);
-    padding: 4px 12px;
+    padding: 3px 10px;
     border-radius: 20px;
   }
 
   .diff-pill {
-    font-size: 0.65rem;
+    font-size: 0.6rem;
     font-weight: 700;
     letter-spacing: 1px;
     text-transform: uppercase;
-    padding: 3px 10px;
+    padding: 3px 9px;
     border-radius: 20px;
   }
   .diff-pill.easy   { background: rgba(74,222,128,0.15);  color: var(--green); }
@@ -353,9 +336,9 @@
   .diff-pill.pro    { background: rgba(34,211,238,0.15);  color: var(--cyan); }
 
   .q-emoji {
-    font-size: 3.5rem;
+    font-size: 3rem;
     display: block;
-    margin: 0 auto 16px;
+    margin: 0 auto 12px;
     animation: bobble 2s ease-in-out infinite;
   }
 
@@ -368,7 +351,7 @@
     font-family: 'Baloo 2', cursive;
     font-size: clamp(2.2rem, 7vw, 4rem);
     font-weight: 800;
-    margin: 8px 0 32px;
+    margin: 8px 0 28px;
     line-height: 1.15;
     letter-spacing: -1px;
     color: var(--accent2);
@@ -381,17 +364,17 @@
   .op-div .equation { color: var(--cyan); }
   .op-mix .equation { color: var(--accent2); }
 
-  .input-wrap { position: relative; margin-bottom: 16px; }
+  .input-wrap { position: relative; margin-bottom: 14px; }
 
   .answer-input {
     width: 100%;
-    padding: 16px 20px;
+    padding: 14px 18px;
     font-family: 'Baloo 2', cursive;
-    font-size: 1.8rem;
+    font-size: 1.6rem;
     text-align: center;
     background: rgba(255,255,255,0.04);
     border: 2px solid rgba(255,255,255,0.1);
-    border-radius: 16px;
+    border-radius: 14px;
     color: var(--text);
     outline: none;
     transition: all 0.2s;
@@ -413,14 +396,14 @@
 
   .submit-btn {
     width: 100%;
-    padding: 15px;
+    padding: 13px;
     font-family: 'Baloo 2', cursive;
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     font-weight: 700;
     color: var(--bg);
     background: linear-gradient(135deg, var(--accent2), #c084fc);
     border: none;
-    border-radius: 14px;
+    border-radius: 12px;
     cursor: pointer;
     letter-spacing: 0.5px;
     transition: all 0.15s;
@@ -443,17 +426,17 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
 
   .option-btn {
-    padding: 18px 12px;
+    padding: 16px 12px;
     font-family: 'Baloo 2', cursive;
-    font-size: 1.7rem;
+    font-size: 1.6rem;
     font-weight: 700;
     background: rgba(255,255,255,0.04);
     border: 2px solid rgba(255,255,255,0.08);
-    border-radius: 14px;
+    border-radius: 12px;
     color: var(--muted);
     cursor: pointer;
     transition: all 0.15s;
@@ -464,8 +447,8 @@
 
   .feedback {
     font-family: 'Baloo 2', cursive;
-    font-size: 1.1rem;
-    min-height: 32px;
+    font-size: 1rem;
+    min-height: 28px;
     text-align: center;
     font-weight: 700;
   }
@@ -489,24 +472,24 @@
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 28px;
-    padding: 44px 48px;
+    padding: 40px 44px;
     text-align: center;
-    max-width: 380px; width: 90%;
+    max-width: 360px; width: 90%;
     animation: slideUp 0.4s cubic-bezier(0.34,1.56,0.64,1);
     box-shadow: 0 30px 80px rgba(0,0,0,0.5);
   }
 
-  .overlay-emoji { font-size: 4rem; display: block; margin-bottom: 12px; }
-  .overlay-title { font-family: 'Baloo 2', cursive; font-size: 2.2rem; font-weight: 800; margin-bottom: 10px; }
+  .overlay-emoji { font-size: 3.5rem; display: block; margin-bottom: 10px; }
+  .overlay-title { font-family: 'Baloo 2', cursive; font-size: 2rem; font-weight: 800; margin-bottom: 8px; }
   .overlay-title.win  { color: var(--green); }
   .overlay-title.lose { color: var(--red); }
-  .overlay-msg  { font-size: 0.95rem; color: var(--muted); margin-bottom: 20px; line-height: 1.6; }
-  .final-score  { font-family: 'Baloo 2', cursive; font-size: 2rem; color: var(--accent2); margin-bottom: 28px; }
+  .overlay-msg  { font-size: 0.9rem; color: var(--muted); margin-bottom: 16px; line-height: 1.6; }
+  .final-score  { font-family: 'Baloo 2', cursive; font-size: 1.8rem; color: var(--accent2); margin-bottom: 24px; }
 
   .play-again-btn {
-    padding: 14px 36px;
+    padding: 12px 32px;
     font-family: 'Baloo 2', cursive;
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     font-weight: 700;
     color: var(--bg);
     background: linear-gradient(135deg, var(--green), #86efac);
@@ -531,98 +514,161 @@
 
   /* ─── MOBILE ─── */
   @media (max-width: 768px) {
-    .app { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
-    .left-panel { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); padding: 20px 16px 16px; }
-    .brand { margin-bottom: 20px; }
-    .stats-grid { gap: 8px; margin-bottom: 16px; }
-    .stat-card { padding: 10px 14px; }
-    .stat-value { font-size: 1.6rem; }
-    .stat-card:nth-child(3) .stat-value { font-size: 1.1rem; }
-    .level-group { flex-direction: row; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .level-btn { padding: 8px 10px; font-size: 0.8rem; flex: 1; min-width: 65px; }
-    .level-desc { display: none; }
-    .mode-toggle { gap: 6px; margin-bottom: 12px; }
-    .mode-btn { padding: 8px 6px; font-size: 0.75rem; }
-    .progress-section { margin-top: 12px; }
-    .right-panel { padding: 28px 16px 32px; align-items: flex-start; }
-    .q-card { padding: 28px 20px; }
-    .equation { font-size: clamp(1.6rem, 8vw, 2.8rem); }
-    .overlay-card { padding: 32px 24px; }
-    .install-banner { bottom: 16px; white-space: normal; flex-wrap: wrap; }
+    .app {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto 1fr;
+    }
+
+    .left-panel {
+      position: static;
+      height: auto;
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 12px 10px;
+      overflow: visible;
+    }
+
+    .brand {
+      margin-bottom: 10px;
+    }
+
+    .brand-icon {
+      width: 32px; height: 32px;
+      font-size: 1rem;
+      border-radius: 8px;
+    }
+
+    .brand-text h1 { font-size: 1rem; }
+    .brand-text p  { font-size: 0.55rem; }
+
+    /* Score + Lives: compact side-by-side */
+    .stats-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .stat-card {
+      padding: 7px 10px;
+      border-radius: 10px;
+    }
+
+    .stat-icon { font-size: 0.85rem; margin-bottom: 1px; }
+    .stat-label { font-size: 0.55rem; margin-bottom: 2px; }
+    .stat-value { font-size: 1.3rem; }
+    .hearts { font-size: 0.9rem; gap: 2px; }
+
+    .section-title {
+      font-size: 0.58rem;
+      margin-bottom: 6px;
+      letter-spacing: 1.5px;
+    }
+
+    /* ── DIFFICULTY: 4-column grid ── */
+    .level-group {
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .level-btn {
+      padding: 7px 3px;
+      border-radius: 8px;
+      font-size: 0.68rem;
+    }
+
+    .level-badge {
+      font-size: 0.52rem;
+      padding: 1px 4px;
+    }
+
+    /* ── ANSWER MODE: compact ── */
+    .mode-toggle {
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .mode-btn {
+      padding: 6px 4px;
+      font-size: 0.68rem;
+      border-radius: 8px;
+      flex-direction: row;
+      gap: 5px;
+    }
+
+    .mode-btn span:first-child { font-size: 0.85rem; }
+
+    .progress-section { margin-top: 8px; }
+    .progress-info { font-size: 0.65rem; margin-bottom: 5px; }
+    .progress-track { height: 4px; }
+
+    /* ── RIGHT PANEL / QUESTION CARD ── */
+    .right-panel {
+      padding: 16px 12px 20px;
+      align-items: flex-start;
+    }
+
+    .q-card {
+      padding: 18px 16px;
+      border-radius: 18px;
+    }
+
+    .q-header {
+      margin-bottom: 12px;
+    }
+
+    .q-tag { font-size: 0.58rem; padding: 2px 8px; }
+
+    .diff-pill { font-size: 0.55rem; padding: 2px 7px; }
+
+    .q-emoji {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .equation {
+      font-size: clamp(1.8rem, 9vw, 2.6rem);
+      margin-bottom: 18px;
+    }
+
+    .answer-input {
+      padding: 11px 14px;
+      font-size: 1.4rem;
+      border-radius: 12px;
+    }
+
+    .input-wrap { margin-bottom: 10px; }
+
+    .submit-btn {
+      padding: 11px;
+      font-size: 1rem;
+      border-radius: 10px;
+    }
+
+    .option-btn {
+      padding: 12px 8px;
+      font-size: 1.3rem;
+      border-radius: 10px;
+    }
+
+    .options-grid { gap: 7px; margin-bottom: 10px; }
+
+    .feedback { font-size: 0.88rem; min-height: 22px; }
+
+    .overlay-card { padding: 28px 20px; }
+    .overlay-emoji { font-size: 3rem; }
+    .overlay-title { font-size: 1.7rem; }
+    .final-score { font-size: 1.5rem; }
   }
 
-  /* Safe area insets for notch/island phones */
-  @supports (padding-top: env(safe-area-inset-top)) {
-    .left-panel { padding-top: max(32px, env(safe-area-inset-top)); }
-    .install-banner { bottom: max(24px, env(safe-area-inset-bottom)); }
+  /* Extra small screens */
+  @media (max-width: 360px) {
+    .level-btn { font-size: 0.6rem; padding: 5px 2px; }
+    .level-badge { font-size: 0.48rem; }
+    .equation { font-size: clamp(1.5rem, 10vw, 2.2rem); }
   }
-
-  /* ─── INSTALL BANNER ─── */
-  .install-banner {
-    position: fixed;
-    bottom: 24px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 300;
-    background: linear-gradient(135deg, #1e1c35, #211f38);
-    border: 1px solid rgba(167,139,250,0.35);
-    border-radius: 20px;
-    padding: 14px 18px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    box-shadow: 0 12px 48px rgba(0,0,0,0.6), 0 0 0 1px rgba(167,139,250,0.1);
-    animation: slideUp 0.5s cubic-bezier(0.34,1.56,0.64,1);
-    max-width: 420px;
-    width: calc(100vw - 48px);
-  }
-  .ib-icon { font-size: 2rem; flex-shrink: 0; }
-  .ib-text { flex: 1; min-width: 0; }
-  .ib-text strong { display: block; font-size: 0.9rem; color: var(--text); font-weight: 700; }
-  .ib-text span   { font-size: 0.75rem; color: var(--muted); }
-  .ib-actions { display: flex; gap: 8px; flex-shrink: 0; align-items: center; }
-  .ib-install {
-    padding: 8px 16px;
-    font-family: 'Baloo 2', cursive;
-    font-size: 0.9rem;
-    font-weight: 700;
-    color: #0f0e17;
-    background: linear-gradient(135deg, var(--accent2), #c084fc);
-    border: none;
-    border-radius: 50px;
-    cursor: pointer;
-    transition: all 0.15s;
-    white-space: nowrap;
-    box-shadow: 0 4px 16px rgba(167,139,250,0.35);
-  }
-  .ib-install:hover { transform: scale(1.05); box-shadow: 0 6px 22px rgba(167,139,250,0.5); }
-  .ib-dismiss {
-    background: none;
-    border: none;
-    color: var(--muted);
-    font-size: 1.3rem;
-    cursor: pointer;
-    padding: 4px;
-    line-height: 1;
-    transition: color 0.15s;
-  }
-  .ib-dismiss:hover { color: var(--text); }
 </style>
 </head>
 <body>
-
-<!-- PWA Install Banner -->
-<div class="install-banner hidden" id="installBanner">
-  <span class="ib-icon">🧮</span>
-  <div class="ib-text">
-    <strong>Install Math Magic</strong>
-    <span>Play offline on any device!</span>
-  </div>
-  <div class="ib-actions">
-    <button class="ib-install" onclick="installApp()">Install ✨</button>
-    <button class="ib-dismiss" onclick="dismissInstall()" title="Dismiss">✕</button>
-  </div>
-</div>
 
 <div class="confetti-container" id="confetti"></div>
 
@@ -658,7 +704,6 @@
         <div class="stat-label">Lives</div>
         <div class="hearts" id="lives">❤️❤️❤️</div>
       </div>
-
     </div>
 
     <div class="section-title">Difficulty</div>
@@ -740,11 +785,7 @@
   const rand = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
   const pick = a => a[Math.floor(Math.random() * a.length)];
 
-  // ─── GENERATORS per difficulty ─────────────────────────────────────────────
-
   const generators = {
-
-    // EASY: single operation, small numbers 1–12
     easy() {
       const op = pick(['+', '-', '×', '÷']);
       let a, b, ans, expr, opClass;
@@ -763,13 +804,9 @@
       }
       return { expr, ans, opClass };
     },
-
-    // MEDIUM: two-operation chain, small numbers 1–15
-    // e.g.  5 - 2 + 3 = ?  |  8 × 2 ÷ 4 = ?  |  7 ÷ 1 - 2 = ?
     medium() {
       const t = pick(['add-sub','sub-add','mul-add','mul-sub','add-mul','div-add','sub-mul']);
       let a, b, c, ans, expr;
-
       if (t === 'add-sub') {
         a = rand(2,10); b = rand(1,8); c = rand(1, a+b);
         ans = a+b-c; expr = `${a} + ${b} - ${c} = ?`;
@@ -788,19 +825,15 @@
       } else if (t === 'div-add') {
         b = rand(2,5); let q = rand(1,5); a = b*q; c = rand(1,8);
         ans = q+c; expr = `${a} ÷ ${b} + ${c} = ?`;
-      } else { // sub-mul
+      } else {
         a = rand(3,8); b = rand(1,a-1); c = rand(2,4);
         ans = (a-b)*c; expr = `(${a} - ${b}) × ${c} = ?`;
       }
       return { expr, ans, opClass: 'op-mix' };
     },
-
-    // HARD: 1–2 ops, large numbers 15–99
-    // e.g.  22 - 15 = ?  |  88 - 36 = ?  |  97 - 25 = ?
     hard() {
       const t = pick(['sub','add','sub-add','add-sub','mul-large']);
       let a, b, c, ans, expr, opClass;
-
       if (t === 'sub') {
         a = rand(20,99); b = rand(10, a-5);
         ans = a-b; expr = `${a} - ${b} = ?`; opClass = 'op-sub';
@@ -813,38 +846,29 @@
       } else if (t === 'add-sub') {
         a = rand(20,60); b = rand(10,30); c = rand(5,25);
         ans = a+b-c; expr = `${a} + ${b} - ${c} = ?`; opClass = 'op-mix';
-      } else { // mul-large
+      } else {
         a = rand(11,15); b = rand(6,9);
         ans = a*b; expr = `${a} × ${b} = ?`; opClass = 'op-mul';
       }
       return { expr, ans, opClass };
     },
-
-    // PRO: three-operation chain, large numbers 20–99
-    // e.g.  22 - 15 + 5 = ?  |  88 - 36 - 14 = ?  |  97 - 65 + 12 = ?
     pro() {
       const t = pick(['sub-add-c','sub-sub-c','add-sub-c','sub-add-sub','add-sub-add']);
       let a, b, c, d, tmp, ans, expr;
-
       if (t === 'sub-add-c') {
-        // a - b + c  (like 22 - 15 + 5)
         a = rand(40,97); b = rand(15, a-5); c = rand(3,20);
         ans = a-b+c; expr = `${a} - ${b} + ${c} = ?`;
       } else if (t === 'sub-sub-c') {
-        // a - b - c  (like 88 - 36 - 14)
         a = rand(50,99); b = rand(10,35); c = rand(3, Math.max(4, a-b-2));
         ans = a-b-c; expr = `${a} - ${b} - ${c} = ?`;
       } else if (t === 'add-sub-c') {
-        // a + b - c
         a = rand(20,60); b = rand(10,30); c = rand(5,25);
         ans = a+b-c; expr = `${a} + ${b} - ${c} = ?`;
       } else if (t === 'sub-add-sub') {
-        // a - b + c - d
         a = rand(60,99); b = rand(10,25); c = rand(5,20);
         tmp = a-b+c; d = rand(2, Math.max(3, Math.min(tmp-1, 15)));
         ans = tmp-d; expr = `${a} - ${b} + ${c} - ${d} = ?`;
       } else {
-        // a + b - c + d
         a = rand(20,50); b = rand(10,25); c = rand(15,35); d = rand(5,15);
         ans = a+b-c+d; expr = `${a} + ${b} - ${c} + ${d} = ?`;
       }
@@ -871,28 +895,21 @@
     const q = generators[level]();
     answer = q.ans;
     busy = false;
-
-    // Apply op colour class to wrapper
     const wrapper = document.getElementById('gameWrapper');
     wrapper.className = 'game-area ' + q.opClass;
-
     document.getElementById('cardEmoji').textContent = pick(emojis[q.opClass] || emojis['op-mix']);
     document.getElementById('equation').textContent = q.expr;
     document.getElementById('qNum').textContent = qNum + 1;
-
     const pill = document.getElementById('diffPill');
     pill.textContent = level.charAt(0).toUpperCase() + level.slice(1);
     pill.className = 'diff-pill ' + level;
-
     const pct = (qNum / TOTAL) * 100;
     document.getElementById('progressBar').style.width = pct + '%';
     document.getElementById('progressText').textContent = `${qNum} / ${TOTAL}`;
-
     document.getElementById('feedback').textContent = '';
     document.getElementById('feedback').className = 'feedback';
     const inp = document.getElementById('answerInput');
     inp.value = ''; inp.className = 'answer-input';
-
     if (mode === 'choice') {
       const opts = genOpts(q.ans);
       const grid = document.getElementById('optionsGrid');
@@ -905,12 +922,10 @@
         grid.appendChild(btn);
       });
     }
-
     const card = document.getElementById('questionCard');
     card.style.animation = 'none';
     void card.offsetWidth;
     card.style.animation = 'slideUp 0.4s cubic-bezier(0.34,1.56,0.64,1)';
-
     if (mode === 'type') setTimeout(() => document.getElementById('answerInput').focus(), 100);
   }
 
@@ -1033,7 +1048,6 @@
     level = lv;
     document.querySelectorAll('.level-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-
     resetGame();
   }
 
@@ -1050,58 +1064,7 @@
     if (e.key === 'Enter' && mode === 'type') checkAnswer();
   });
 
-  // Handle ?level= URL param (used by PWA shortcuts)
-  (function () {
-    const params = new URLSearchParams(window.location.search);
-    const lvl = params.get('level');
-    if (lvl && generators[lvl]) {
-      const btn = document.querySelector(`.level-btn.${lvl}`);
-      if (btn) setLevel(lvl, btn);
-      else { level = lvl; }
-    }
-  })();
-
   setQuestion();
-</script>
-
-<script>
-  // Register Service Worker for PWA offline support
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js')
-        .then(reg => console.log('SW registered:', reg.scope))
-        .catch(err => console.log('SW error:', err));
-    });
-  }
-
-  // PWA Install prompt
-  let deferredPrompt;
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    deferredPrompt = e;
-    showInstallBanner();
-  });
-
-  function showInstallBanner() {
-    const banner = document.getElementById('installBanner');
-    if (banner) banner.classList.remove('hidden');
-  }
-
-  function installApp() {
-    const banner = document.getElementById('installBanner');
-    if (banner) banner.classList.add('hidden');
-    if (deferredPrompt) {
-      deferredPrompt.prompt();
-      deferredPrompt.userChoice.then(choice => {
-        deferredPrompt = null;
-      });
-    }
-  }
-
-  function dismissInstall() {
-    const banner = document.getElementById('installBanner');
-    if (banner) banner.classList.add('hidden');
-  }
 </script>
 </body>
 </html>
